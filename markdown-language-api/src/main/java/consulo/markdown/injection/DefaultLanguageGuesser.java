@@ -40,6 +40,7 @@ public class DefaultLanguageGuesser implements LanguageGuesser {
       }
 
       putAlias(result, "js", "javascript");
+      putAlias(result, "ts", "typescript");
       putAlias(result, "csharp", "c#");
       return result;
     }
