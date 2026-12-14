@@ -1,5 +1,10 @@
 package org.intellij.plugins.markdown.structureView;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
+import consulo.navigation.Navigatable;
 import consulo.annotation.access.RequiredReadAction;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
 import consulo.fileEditor.structureView.tree.SortableTreeElement;
@@ -72,23 +77,14 @@ public class MarkdownStructureElement implements StructureViewTreeElement, Sorta
     }
 
     @Override
-    @RequiredReadAction
-    public void navigate(boolean requestFocus) {
-        if (myElement instanceof NavigationItem navItem) {
-            navItem.navigate(requestFocus);
-        }
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return myElement instanceof NavigationItem navItem ? navItem.navigateAsync() : Navigatable.noNavigation();
     }
 
     @Override
     @RequiredReadAction
-    public boolean canNavigate() {
-        return myElement instanceof NavigationItem navItem && navItem.canNavigate();
-    }
-
-    @Override
-    @RequiredReadAction
-    public boolean canNavigateToSource() {
-        return myElement instanceof NavigationItem navItem && navItem.canNavigateToSource();
+    public NavigateOptions calcNavigateOptions() {
+        return myElement instanceof NavigationItem navItem ? navItem.calcNavigateOptions() : NavigateOptions.NONE;
     }
 
     @Nonnull
