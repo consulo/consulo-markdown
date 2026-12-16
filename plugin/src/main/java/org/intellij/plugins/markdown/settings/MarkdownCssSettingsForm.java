@@ -1,7 +1,6 @@
 package org.intellij.plugins.markdown.settings;
 
-import consulo.application.ApplicationManager;
-import consulo.application.util.function.Computable;
+import consulo.application.ReadAction;
 import consulo.codeEditor.*;
 import consulo.colorScheme.EditorColorsManager;
 import consulo.component.util.pointer.NamedPointer;
@@ -18,7 +17,6 @@ import jakarta.annotation.Nullable;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class MarkdownCssSettingsForm implements MarkdownCssSettings.Holder, Disposable {
@@ -40,24 +38,24 @@ public class MarkdownCssSettingsForm implements MarkdownCssSettings.Holder, Disp
     public MarkdownCssSettingsForm(LanguageRegistry languageRegistry) {
         myCSSLanguage = languageRegistry.createLanguagePointer("CSS");
 
-        myUpdateListener = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                myCssURI.setEnabled(myCssFromURIEnabled.isSelected());
-                if (myEditor != null && !myEditor.isDisposed()) {
-                    final boolean canEditCss = myApplyCustomCssText.isSelected();
+        myUpdateListener = e -> {
+            myCssURI.setEnabled(myCssFromURIEnabled.isSelected());
+            if (myEditor instanceof EditorEx editorEx && !editorEx.isDisposed()) {
+                boolean canEditCss = myApplyCustomCssText.isSelected();
 
-                    myEditor.getDocument().setReadOnly(!canEditCss);
-                    myEditor.getSettings().setCaretRowShown(canEditCss);
+                editorEx.getDocument().setReadOnly(!canEditCss);
+                editorEx.getSettings().setCaretRowShown(canEditCss);
 
-                    ColorValue baseColor = myEditor.getColorsScheme().getDefaultBackground();
-                    if (canEditCss) {
-                        ((EditorEx) myEditor).setBackgroundColor(baseColor);
-                    }
-                    else {
-                        ((EditorEx) myEditor).setBackgroundColor(ColorValueUtil.isDark(baseColor) ? ColorValueUtil.brighter(baseColor) : ColorValueUtil.darker(
-                            baseColor));
-                    }
+                ColorValue baseColor = editorEx.getColorsScheme().getDefaultBackground();
+                if (canEditCss) {
+                    editorEx.setBackgroundColor(baseColor);
+                }
+                else {
+                    editorEx.setBackgroundColor(
+                        ColorValueUtil.isDark(baseColor)
+                            ? ColorValueUtil.brighter(baseColor)
+                            : ColorValueUtil.darker(baseColor)
+                    );
                 }
             }
         };
@@ -87,16 +85,16 @@ public class MarkdownCssSettingsForm implements MarkdownCssSettings.Holder, Disp
     }
 
     private void setHighlighting(EditorEx editor) {
-        final Language language = myCSSLanguage.get();
+        Language language = myCSSLanguage.get();
         if (language == null) {
             return;
         }
-        final EditorHighlighter editorHighlighter =
+        EditorHighlighter editorHighlighter =
             HighlighterFactory.createHighlighter(language.getAssociatedFileType(), EditorColorsManager.getInstance().getGlobalScheme(), null);
         editor.setHighlighter(editorHighlighter);
     }
 
-    private static void fillEditorSettings(final EditorSettings editorSettings) {
+    private static void fillEditorSettings(EditorSettings editorSettings) {
         editorSettings.setWhitespacesShown(false);
         editorSettings.setLineMarkerAreaShown(false);
         editorSettings.setIndentGuidesShown(false);
@@ -131,13 +129,9 @@ public class MarkdownCssSettingsForm implements MarkdownCssSettings.Holder, Disp
     @Nonnull
     @Override
     public MarkdownCssSettings getMarkdownCssSettings() {
-        if (myEditor != null && !myEditor.isDisposed()) {
-            myCssText = ApplicationManager.getApplication().runReadAction(new Computable<String>() {
-                @Override
-                public String compute() {
-                    return myEditor.getDocument().getText();
-                }
-            });
+        Editor editor = myEditor;
+        if (editor != null && !editor.isDisposed()) {
+            myCssText = ReadAction.compute(() -> editor.getDocument().getText());
         }
         return new MarkdownCssSettings(myCssFromURIEnabled.isSelected(), myCssURI.getText(), myApplyCustomCssText.isSelected(), myCssText);
     }
