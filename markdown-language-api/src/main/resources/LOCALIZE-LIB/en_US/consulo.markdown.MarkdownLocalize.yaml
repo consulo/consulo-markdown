@@ -1,3 +1,9 @@
+code.style.force.one.space.between.words:
+    text: Between words
+code.style.force.one.space.section:
+    text: Force One Space
+code.style.wrap.text.if.long:
+    text: Wrap long text
 markdown.editor.colors.auto_link:
     text: Auto link
 markdown.editor.colors.blockquote:
