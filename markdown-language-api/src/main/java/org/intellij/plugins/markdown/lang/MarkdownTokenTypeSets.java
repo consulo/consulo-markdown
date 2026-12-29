@@ -16,8 +16,11 @@
 package org.intellij.plugins.markdown.lang;
 
 import consulo.language.ast.TokenSet;
+import consulo.language.ast.TokenType;
 
 public interface MarkdownTokenTypeSets extends MarkdownElementTypes {
+  TokenSet WHITE_SPACES = TokenSet.create(MarkdownTokenTypes.WHITE_SPACE, MarkdownTokenTypes.EOL, TokenType.WHITE_SPACE);
+
   TokenSet HEADER_MARKERS = TokenSet.create(
     MarkdownTokenTypes.ATX_HEADER,
     MarkdownTokenTypes.SETEXT_1,
@@ -35,6 +38,8 @@ public interface MarkdownTokenTypeSets extends MarkdownElementTypes {
                                     HEADER_LEVEL_5_SET,
                                     HEADER_LEVEL_6_SET);
 
+  TokenSet ATX_HEADERS = TokenSet.create(ATX_1, ATX_2, ATX_3, ATX_4, ATX_5, ATX_6);
+
   TokenSet REFERENCE_LINK_SET = TokenSet.create(FULL_REFERENCE_LINK, SHORT_REFERENCE_LINK);
 
   TokenSet CODE_FENCE_ITEMS = TokenSet.create(MarkdownTokenTypes.CODE_FENCE_CONTENT,
@@ -50,4 +55,12 @@ public interface MarkdownTokenTypeSets extends MarkdownElementTypes {
     TokenSet.create(MarkdownElementTypes.PARAGRAPH,
                     MarkdownTokenTypes.ATX_CONTENT,
                     MarkdownTokenTypes.SETEXT_CONTENT);
+
+  TokenSet AUTO_LINKS = TokenSet.create(MarkdownTokenTypes.AUTOLINK,
+                                        MarkdownTokenTypes.GFM_AUTOLINK,
+                                        MarkdownTokenTypes.EMAIL_AUTOLINK);
+
+  TokenSet LINKS = TokenSet.orSet(AUTO_LINKS, TokenSet.create(INLINE_LINK, AUTOLINK));
+
+  TokenSet EMPHASIS_LIKE_ELEMENTS = TokenSet.create(EMPH, STRONG, STRIKETHROUGH);
 }

@@ -22,16 +22,19 @@ import consulo.language.codeStyle.property.LanguageCodeStyleProvider;
 import consulo.language.codeStyle.property.StandardCodeStyle;
 import consulo.language.codeStyle.property.StandardCodeStylePages;
 import consulo.language.codeStyle.property.StandardIndents;
+import consulo.markdown.localize.MarkdownLocalize;
 import org.intellij.markdown.MarkdownLanguage;
+import org.intellij.plugins.markdown.lang.MarkdownFileType;
+import org.intellij.plugins.markdown.lang.formatter.MarkdownSampleProcessor;
 
 /**
- * The pages have no sample, only the dialects have a formatter.
- *
  * @author VISTALL
  * @since 2026-12-28
  */
 @ExtensionImpl
 public final class MarkdownCodeStyleProvider implements LanguageCodeStyleProvider {
+    private static final int SAMPLE_RIGHT_MARGIN = 50;
+
     @Override
     public Language getLanguage() {
         return MarkdownLanguage.INSTANCE;
@@ -40,17 +43,46 @@ public final class MarkdownCodeStyleProvider implements LanguageCodeStyleProvide
     @Override
     public void describe(CodeStyleDescription description) {
         description.group(MarkdownCodeStyle.GROUP);
+        description.completeSample(MarkdownSampleProcessor::process);
 
-        description.indents(StandardIndents.BASIC);
+        description.indents(StandardIndents.BASIC).add(MarkdownCodeStyle.USE_FIXED_INDENTS_FOR_SUBLISTS);
+        description.page(StandardCodeStylePages.INDENTS)
+            .sample(MarkdownLocalize.codestyleIndents(), MarkdownFileType.INSTANCE);
 
         description.page(StandardCodeStylePages.SPACES)
-            .add(MarkdownCodeStyle.FORCE_ONE_SPACE_BETWEEN_WORDS);
+            .add(
+                MarkdownCodeStyle.FORCE_ONE_SPACE_BETWEEN_WORDS,
+                MarkdownCodeStyle.FORCE_ONE_SPACE_AFTER_HEADER_SYMBOL,
+                MarkdownCodeStyle.FORCE_ONE_SPACE_AFTER_LIST_BULLET,
+                MarkdownCodeStyle.FORCE_ONE_SPACE_AFTER_BLOCKQUOTE_SYMBOL
+            )
+            .sample(MarkdownLocalize.codestyleSpaces(), MarkdownFileType.INSTANCE);
+
+        description.page(StandardCodeStylePages.BLANK_LINES)
+            .add(
+                MarkdownCodeStyle.MAX_LINES_AROUND_HEADER,
+                MarkdownCodeStyle.MAX_LINES_AROUND_BLOCK_ELEMENTS,
+                MarkdownCodeStyle.MAX_LINES_BETWEEN_PARAGRAPHS,
+                MarkdownCodeStyle.MIN_LINES_AROUND_HEADER,
+                MarkdownCodeStyle.MIN_LINES_AROUND_BLOCK_ELEMENTS,
+                MarkdownCodeStyle.MIN_LINES_BETWEEN_PARAGRAPHS
+            )
+            .sample(MarkdownLocalize.codestyleBlanklines(), MarkdownFileType.INSTANCE);
 
         description.page(StandardCodeStylePages.WRAPPING)
             .add(
                 StandardCodeStyle.RIGHT_MARGIN,
                 StandardCodeStyle.WRAP_ON_TYPING,
-                MarkdownCodeStyle.WRAP_TEXT_IF_LONG
-            );
+                MarkdownCodeStyle.WRAP_TEXT_IF_LONG,
+                MarkdownCodeStyle.WRAP_TEXT_INSIDE_BLOCKQUOTES,
+                MarkdownCodeStyle.KEEP_LINE_BREAKS_INSIDE_TEXT_BLOCKS,
+                MarkdownCodeStyle.INSERT_QUOTE_ARROWS_ON_WRAP,
+                MarkdownCodeStyle.FORMAT_TABLES,
+                MarkdownCodeStyle.TABLE_STYLE,
+                MarkdownCodeStyle.UNORDERED_LIST_MARKER,
+                MarkdownCodeStyle.ORDERED_LIST_MARKER
+            )
+            .sample(MarkdownLocalize.codestyleWrapping(), MarkdownFileType.INSTANCE)
+            .sampleRightMargin(SAMPLE_RIGHT_MARGIN);
     }
 }

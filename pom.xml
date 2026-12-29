@@ -47,5 +47,6 @@
     <module>markdown-language-editor-api</module>
     <module>markdown-documentation-api</module>
     <module>plugin</module>
+    <module>markdown-it</module>
   </modules>
 </project>

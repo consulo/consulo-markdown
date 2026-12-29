@@ -1,9 +1,59 @@
+code.style.around.block.elements:
+    text: Around block elements
+code.style.around.header:
+    text: Around header
+code.style.between.paragraphs:
+    text: Between paragraphs
+code.style.force.one.space.after.blockquote.marker:
+    text: After blockquote marker
+code.style.force.one.space.after.header.symbol:
+    text: After header symbol
+code.style.force.one.space.after.list.marker:
+    text: After list marker
 code.style.force.one.space.between.words:
     text: Between words
 code.style.force.one.space.section:
     text: Force One Space
+code.style.format.tables:
+    text: Format tables
+code.style.insert.quote.arrows.on.wrap:
+    text: Insert block quote arrows
+code.style.keep.line.breaks.inside.text.blocks:
+    text: Keep line breaks inside text blocks
+code.style.list.marker.force.asterisk:
+    text: Force *
+code.style.list.marker.force.dash:
+    text: Force -
+code.style.list.marker.force.dot:
+    text: Force 1.
+code.style.list.marker.force.parenthesis:
+    text: Force 1)
+code.style.list.marker.force.plus:
+    text: Force +
+code.style.list.marker.keep:
+    text: Keep existing markers
+code.style.list.markers.section:
+    text: List Markers
+code.style.ordered.list.marker:
+    text: Ordered list marker
+code.style.table.style:
+    text: Table style
+code.style.table.style.aligned:
+    text: Aligned
+code.style.table.style.compact:
+    text: Compact
+code.style.table.style.tight:
+    text: Tight
+code.style.unordered.list.marker:
+    text: Unordered list marker
+code.style.use.fixed.indents.for.sublists:
+    text: Use fixed indents for sublists
+code.style.when.reformatting.section:
+    text: When Reformatting
 code.style.wrap.text.if.long:
     text: Wrap long text
+code.style.wrap.text.inside.blockquotes:
+    text: Wrap text inside block quotes
 markdown.editor.colors.auto_link:
     text: Auto link
 markdown.editor.colors.blockquote:
